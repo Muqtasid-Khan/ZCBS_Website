@@ -22,6 +22,7 @@ urlpatterns = [
     path("gallery/", include("apps.gallery.urls")),
     path("news/", include("apps.news.urls")),
     path("join/", include("apps.membership.urls")),
+    path("members/", include("apps.membership.members_urls")),
     path("registrations/", include("apps.registrations.urls")),
 ]
 if settings.DEBUG or not settings.USE_CLOUDINARY:
