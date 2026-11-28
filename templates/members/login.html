@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Member login{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow, noarchive">{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with title="Member login" subtitle="ZCBS members only" eyebrow="Members" crumbs=None %}
+<section class="section"><div class="container"><div class="row"><div class="col-lg-5">
+ <form method="post" class="side-card" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="mb-3"><label class="form-label" for="id_username">Username</label>
+    <input class="form-control" type="text" name="username" id="id_username" autocomplete="username" autofocus required></div>
+  <div class="mb-3"><label class="form-label" for="id_password">Password</label>
+    <input class="form-control" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+  <button class="btn btn-gold" type="submit">Log in</button>
+  <p class="small text-muted mt-3 mb-0">Accounts are created by the ZCBS team for approved members. Forgot your password? Contact the organisers.</p>
+ </form>
+</div></div></div></section>
+{% endblock %}
