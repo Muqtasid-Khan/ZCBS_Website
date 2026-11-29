@@ -45,6 +45,7 @@
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav ms-auto align-items-lg-center">
         {% for item in nav_header %}<li class="nav-item"><a class="nav-link" href="{{ item.url }}" {% if item.open_in_new_tab %}target="_blank" rel="noopener"{% endif %} data-path="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+        {% if request.user.is_authenticated %}<li class="nav-item"><a class="nav-link" href="/members/" data-path="/members/">Members</a></li><li class="nav-item"><form method="post" action="/members/logout/" class="d-inline">{% csrf_token %}<button type="submit" class="nav-link btn btn-link">Log out</button></form></li>{% else %}<li class="nav-item"><a class="nav-link" href="/members/login/" data-path="/members/login/">Login</a></li><li class="nav-item"><a class="nav-link" href="/members/signup/" data-path="/members/signup/">Sign up</a></li>{% endif %}
       </ul>
     </div>
   </div>
