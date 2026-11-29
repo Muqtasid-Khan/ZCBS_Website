@@ -1,0 +1,56 @@
+{% if organizers or event.organizing_note %}
+<style>
+.zt-count{font:600 2rem/1 var(--serif,Georgia,serif);color:var(--gold,#D2A13A);margin-right:.45rem;vertical-align:-.12em}
+.zt-modal .modal-content{background:var(--paper,#FBF8F1);border:1px solid var(--line,#e5dfd0);border-radius:var(--radius,6px);box-shadow:var(--shadow-lg,0 30px 60px -24px rgba(11,36,88,.35))}
+.zt-modal .modal-header{border:0;padding:1.6rem 1.8rem .4rem;align-items:flex-start}
+.zt-modal .modal-header .eyebrow{margin-bottom:.7rem}
+.zt-modal .modal-title{margin:0;font-size:2rem}
+.zt-modal .modal-header .rule{margin:.9rem 0 0}
+.zt-modal .modal-body{padding:.6rem 1.8rem 1.2rem}
+.zt-list{list-style:none;margin:0;padding:0}
+.zt-item{display:flex;align-items:center;gap:.9rem;padding:.8rem .2rem;border-bottom:1px solid var(--line,#e5dfd0)}
+.zt-item:last-child{border-bottom:0}
+.zt-av{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--navy,#0B2458);color:var(--gold,#D2A13A);font:600 1.2rem/1 var(--serif,Georgia,serif)}
+.zt-av img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.zt-name{font-weight:600;color:var(--navy,#0B2458);line-height:1.25}
+.zt-role{font:600 .66rem/1.3 var(--sans,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d,#8a6a1c);margin-top:.2rem}
+.zt-sub{font-size:.8rem;color:var(--muted,#5d6773)}
+.zt-modal .modal-footer{background:var(--ivory,#F6F1E7);border-top:1px solid var(--line,#e5dfd0);padding:.9rem 1.8rem}
+@media (max-width:575px){.zt-modal .modal-header{padding:1.2rem 1rem .3rem}.zt-modal .modal-body{padding:.5rem 1rem 1rem}.zt-modal .modal-footer{padding:.8rem 1rem}.zt-modal .modal-title{font-size:1.65rem}}
+</style>
+<div class="side-card">
+  <h3>Organizing team</h3>
+  {% if organizers %}
+  <p class="small text-muted mb-3"><span class="zt-count">{{ organizers|length }}</span>team member{{ organizers|length|pluralize }}</p>
+  <button type="button" class="btn btn-outline-navy w-100" data-bs-toggle="modal" data-bs-target="#zTeamModal"><i class="bi bi-people me-2"></i>View organizing team</button>
+  {% endif %}
+  {% if event.organizing_note %}<p class="small text-muted mt-3 mb-0">{{ event.organizing_note }}</p>{% endif %}
+</div>
+{% if organizers %}
+<div class="modal fade zt-modal" id="zTeamModal" tabindex="-1" aria-labelledby="zTeamTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><span class="eyebrow">The people behind the event</span><h2 class="modal-title" id="zTeamTitle">Organizing team</h2><span class="rule"></span></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="zt-list">
+          {% for m in organizers %}<li class="zt-item">
+            <span class="zt-av" aria-hidden="true">{% if m.photo %}<img src="{{ m.photo.url }}" alt="" loading="lazy">{% else %}{{ m.initials }}{% endif %}</span>
+            <div><div class="zt-name">{{ m.name }}</div><div class="zt-role">{{ m.designation }}</div>{% if m.academic_line %}<div class="zt-sub">{{ m.academic_line }}</div>{% endif %}</div>
+          </li>{% endfor %}
+        </ul>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-navy" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function init(){var m=document.getElementById('zTeamModal'); if(m) document.body.appendChild(m);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+{% endif %}
+{% endif %}
