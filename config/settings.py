@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "apps.news.apps.NewsConfig",
     "apps.membership.apps.MembershipConfig",
     "apps.registrations.apps.RegistrationsConfig",
+    "apps.studentlist.apps.StudentListConfig",
 ]
 
 MIDDLEWARE = [
