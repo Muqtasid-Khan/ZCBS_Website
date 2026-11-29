@@ -1,15 +1,122 @@
+{% if show or login_needed %}
+<style>
+.zs-card{margin-top:3rem;border-top:3px solid var(--gold,#D2A13A);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem}
+.zs-card h3{margin:0 0 .15rem}
+.zs-card .eyebrow{margin-bottom:.6rem}
+.zs-card .rule{margin:.7rem 0 .9rem}
+.zs-card p{margin:0;color:var(--muted,#5d6773);font-size:.95rem}
+.zs-big{font:600 2rem/1 var(--serif,Georgia,serif);color:var(--gold,#D2A13A);margin-right:.45rem;vertical-align:-.12em}
+.zs-modal .modal-content{background:var(--paper,#FBF8F1);border:1px solid var(--line,#e5dfd0);border-radius:var(--radius,6px);box-shadow:var(--shadow-lg,0 30px 60px -24px rgba(11,36,88,.35))}
+.zs-modal .modal-header{border:0;padding:1.6rem 1.8rem .4rem;align-items:flex-start}
+.zs-modal .modal-header .eyebrow{margin-bottom:.7rem}
+.zs-modal .modal-title{margin:0;font-size:2rem}
+.zs-modal .modal-header .rule{margin:.9rem 0 0}
+.zs-modal .modal-body{padding:1rem 1.8rem 1.4rem}
+.zs-note{background:#fff8e6;border:1px dashed #d8b84f;color:#6b5311;padding:.55rem .9rem;border-radius:4px;font-size:.85rem;margin-bottom:1rem}
+.zs-bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.zs-search-wrap{position:relative;flex:1 1 260px;max-width:380px}
+.zs-search-wrap i{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--gold-d,#8a6a1c)}
+.zs-search{width:100%;padding:.65rem .9rem .65rem 2.5rem;border:1px solid var(--line,#e5dfd0);border-radius:3px;background:#fff;font-size:.92rem;color:var(--ink,#16212f)}
+.zs-search:focus{outline:3px solid var(--gold,#D2A13A);outline-offset:2px;border-color:var(--gold,#D2A13A)}
+.zs-count{font:600 .66rem/1 var(--sans,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#5d6773)}
+.zs-wrap{border:1px solid var(--line,#e5dfd0);border-radius:var(--radius,6px);overflow:auto;background:#fff;max-height:58vh}
+.zs-table{width:100%;min-width:880px;border-collapse:separate;border-spacing:0;font-size:.92rem;margin:0}
+.zs-table thead th{position:sticky;top:0;z-index:1;background:var(--ivory,#F6F1E7);color:var(--navy,#0B2458);font:600 .66rem/1 var(--sans,sans-serif);letter-spacing:.16em;text-transform:uppercase;padding:1rem .9rem;white-space:nowrap;text-align:left;border:0;border-bottom:2px solid var(--gold,#D2A13A)}
+.zs-table tbody td{padding:.75rem .9rem;border:0;border-bottom:1px solid var(--line,#e5dfd0);vertical-align:middle;color:var(--ink,#16212f)}
+.zs-table tbody tr:last-child td{border-bottom:0}
+.zs-table tbody tr:hover td{background:var(--ivory,#F6F1E7)}
+.zs-n{font:600 1.15rem/1 var(--serif,Georgia,serif);color:var(--gold,#D2A13A);width:3rem}
+.zs-name{display:flex;align-items:center;gap:.75rem;min-width:200px;font-weight:600;color:var(--navy,#0B2458)}
+.zs-av{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--navy,#0B2458);color:var(--gold,#D2A13A);font:600 1.05rem/1 var(--serif,Georgia,serif)}
+.zs-mask{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--muted,#5d6773);white-space:nowrap}
+.zs-mask i{color:var(--gold-d,#8a6a1c);margin-right:.4rem;font-size:.72rem}
+.zs-dash{color:#b9b4a6}
+.zs-none{padding:1.6rem;text-align:center;color:var(--muted,#5d6773)}
+.zs-modal .modal-footer{background:var(--ivory,#F6F1E7);border-top:1px solid var(--line,#e5dfd0);justify-content:space-between;padding:.9rem 1.8rem}
+.zs-lock{font-size:.82rem;color:var(--muted,#5d6773)}
+.zs-lock i{color:var(--gold-d,#8a6a1c);margin-right:.4rem}
+@media (max-width:575px){.zs-modal .modal-header{padding:1.2rem 1rem .3rem}.zs-modal .modal-body{padding:.8rem 1rem 1.1rem}.zs-modal .modal-footer{padding:.8rem 1rem}.zs-modal .modal-title{font-size:1.65rem}}
+</style>
+{% endif %}
 {% if show %}
-<h3 class="mt-5 mb-3">Registered students</h3>
-{% if note %}<p class="small text-muted">{{ note }}</p>{% endif %}
-<div class="table-responsive"><table class="table table-sm align-middle small">
-  <thead><tr><th>#</th><th>Name</th><th>Roll no.</th><th>Semester</th><th>Institute</th><th>Department</th><th>CNIC</th><th>Reg. no.</th></tr></thead>
-  <tbody>
-  {% for s in students %}<tr><td>{{ forloop.counter }}</td><td>{{ s.full_name }}</td><td>{{ s.roll_number }}</td><td>{{ s.semester }}</td><td>{{ s.institute }}</td><td>{{ s.department }}</td>
-    <td>{% if s.has_cnic %}<span aria-label="Hidden" title="Hidden">&bull;&bull;&bull;&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull;-&bull;</span>{% endif %}</td>
-    <td>{% if s.has_reg %}<span aria-label="Hidden" title="Hidden">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span>{% endif %}</td></tr>
-  {% empty %}<tr><td colspan="8" class="text-muted">No students have been listed yet.</td></tr>{% endfor %}
-  </tbody>
-</table></div>
+<div class="side-card zs-card">
+  <div>
+    <span class="eyebrow">Event participants</span>
+    <h3>Registered students</h3>
+    <span class="rule"></span>
+    <p><span class="zs-big">{{ students|length }}</span>registered so far</p>
+  </div>
+  <button type="button" class="btn btn-navy" data-bs-toggle="modal" data-bs-target="#zStudentsModal"><i class="bi bi-people me-2"></i>View registered students</button>
+</div>
+
+<div class="modal fade zs-modal" id="zStudentsModal" tabindex="-1" aria-labelledby="zStudentsTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-md-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><span class="eyebrow">Event participants</span><h2 class="modal-title" id="zStudentsTitle">Registered students</h2><span class="rule"></span></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        {% if note %}<div class="zs-note">{{ note }}</div>{% endif %}
+        <div class="zs-bar">
+          <div class="zs-search-wrap"><i class="bi bi-search"></i><input type="search" class="zs-search" placeholder="Search by name, roll number, institute..." aria-label="Search registered students" autocomplete="off"></div>
+          <span class="zs-count" aria-live="polite">Showing {{ students|length }} of {{ students|length }}</span>
+        </div>
+        <div class="zs-wrap">
+          <table class="zs-table">
+            <thead><tr><th>#</th><th>Student</th><th>Roll no.</th><th>Semester</th><th>Institute</th><th>Department</th><th>CNIC</th><th>Reg. no.</th></tr></thead>
+            <tbody>
+            {% for s in students %}<tr data-s="{{ s.full_name|lower }} {{ s.roll_number|lower }} {{ s.semester|lower }} {{ s.institute|lower }} {{ s.department|lower }}">
+              <td class="zs-n">{{ forloop.counter|stringformat:"02d" }}</td>
+              <td><div class="zs-name"><span class="zs-av" aria-hidden="true">{{ s.full_name|slice:":1"|upper }}</span><span>{{ s.full_name }}</span></div></td>
+              <td>{% if s.roll_number %}{{ s.roll_number }}{% else %}<span class="zs-dash">&mdash;</span>{% endif %}</td>
+              <td>{% if s.semester %}{{ s.semester }}{% else %}<span class="zs-dash">&mdash;</span>{% endif %}</td>
+              <td>{% if s.institute %}{{ s.institute }}{% else %}<span class="zs-dash">&mdash;</span>{% endif %}</td>
+              <td>{% if s.department %}{{ s.department }}{% else %}<span class="zs-dash">&mdash;</span>{% endif %}</td>
+              <td>{% if s.has_cnic %}<span class="zs-mask" title="Hidden for privacy"><i class="bi bi-lock-fill"></i>&bull;&bull;&bull;&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull;-&bull;</span>{% else %}<span class="zs-dash">&mdash;</span>{% endif %}</td>
+              <td>{% if s.has_reg %}<span class="zs-mask" title="Hidden for privacy"><i class="bi bi-lock-fill"></i>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span>{% else %}<span class="zs-dash">&mdash;</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          {% if not students %}<div class="zs-none">No students have been listed yet.</div>{% endif %}
+          <div class="zs-none zs-nomatch" hidden>No students match your search.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="zs-lock"><i class="bi bi-shield-lock"></i>CNIC and registration numbers are kept private.</span>
+        <button type="button" class="btn btn-outline-navy" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function init(){
+    var m=document.getElementById('zStudentsModal'); if(!m) return;
+    document.body.appendChild(m);
+    var q=m.querySelector('.zs-search'), rows=[].slice.call(m.querySelectorAll('tbody tr[data-s]')),
+        cnt=m.querySelector('.zs-count'), none=m.querySelector('.zs-nomatch');
+    function filter(){
+      var t=q.value.trim().toLowerCase(), n=0;
+      rows.forEach(function(r){var ok=!t||r.getAttribute('data-s').indexOf(t)>-1; r.hidden=!ok; if(ok) n++;});
+      cnt.textContent='Showing '+n+' of '+rows.length;
+      none.hidden=!(rows.length&&n===0);
+    }
+    q.addEventListener('input',filter);
+    m.addEventListener('shown.bs.modal',function(){q.focus();});
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
 {% elif login_needed %}
-<div class="pending-note mt-5">The list of registered students is visible to logged-in members. <a href="/members/login/?next={{ next_url|urlencode }}">Log in</a> to see it.</div>
+<div class="side-card zs-card">
+  <div>
+    <span class="eyebrow">Members only</span>
+    <h3>Registered students</h3>
+    <span class="rule"></span>
+    <p>Log in to see who has registered for this event.</p>
+  </div>
+  <a class="btn btn-navy" href="/members/login/?next={{ next_url|urlencode }}"><i class="bi bi-box-arrow-in-right me-2"></i>Log in to view</a>
+</div>
 {% endif %}
