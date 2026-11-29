@@ -24,6 +24,7 @@ urlpatterns = [
     path("join/", include("apps.membership.urls")),
     path("members/", include("apps.membership.members_urls")),
     path("registrations/", include("apps.registrations.urls")),
+    path("sheet-sync/", include("apps.studentlist.urls")),
 ]
 if settings.DEBUG or not settings.USE_CLOUDINARY:
     # Local media serving (development, or small deployments without Cloudinary)
