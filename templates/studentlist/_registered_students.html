@@ -1,0 +1,15 @@
+{% if show %}
+<h3 class="mt-5 mb-3">Registered students</h3>
+{% if note %}<p class="small text-muted">{{ note }}</p>{% endif %}
+<div class="table-responsive"><table class="table table-sm align-middle small">
+  <thead><tr><th>#</th><th>Name</th><th>Roll no.</th><th>Semester</th><th>Institute</th><th>Department</th><th>CNIC</th><th>Reg. no.</th></tr></thead>
+  <tbody>
+  {% for s in students %}<tr><td>{{ forloop.counter }}</td><td>{{ s.full_name }}</td><td>{{ s.roll_number }}</td><td>{{ s.semester }}</td><td>{{ s.institute }}</td><td>{{ s.department }}</td>
+    <td>{% if s.has_cnic %}<span aria-label="Hidden" title="Hidden">&bull;&bull;&bull;&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull;-&bull;</span>{% endif %}</td>
+    <td>{% if s.has_reg %}<span aria-label="Hidden" title="Hidden">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="8" class="text-muted">No students have been listed yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% elif login_needed %}
+<div class="pending-note mt-5">The list of registered students is visible to logged-in members. <a href="/members/login/?next={{ next_url|urlencode }}">Log in</a> to see it.</div>
+{% endif %}
