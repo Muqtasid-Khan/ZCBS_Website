@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow, noarchive">{% endblock %}
+{% block content %}
+{% include "partials/page_header.html" with title="Create your account" subtitle="Your account is activated after the ZCBS team approves it" eyebrow="Members" crumbs=None %}
+<section class="section"><div class="container"><div class="row"><div class="col-lg-6">
+ <form method="post" class="side-card" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  {% for f in form.visible_fields %}{% if f.name != "website" %}
+  <div class="mb-3"><label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+    {% for e in f.errors %}<div class="small text-danger">{{ e }}</div>{% endfor %}
+    {% if f.help_text %}<div class="form-text small">{{ f.help_text|safe }}</div>{% endif %}</div>
+  {% endif %}{% endfor %}
+  <div style="position:absolute;left:-9999px" aria-hidden="true">{{ form.website }}</div>
+  <button class="btn btn-gold" type="submit">Sign up</button>
+  <p class="small mt-3 mb-0">Already have an account? <a href="{% url 'members:login' %}">Log in</a>.</p>
+ </form>
+</div></div></div></section>
+{% endblock %}
