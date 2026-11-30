@@ -40,6 +40,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Footer & features", {"fields": ["footer_text", "enable_intro", "intro_once_per_visitor", "show_stats",
                                           "membership_open", "membership_intro", "newsletter_enabled",
                                           "show_pending_publicly"]}),
+        ("Virtual Assistant (robot chatbot)", {"fields": ["assistant_enabled", "assistant_chatbot_id"]}),
     ]
 
     def has_add_permission(self, request):
