@@ -67,6 +67,14 @@ class SiteSettings(models.Model):
     membership_open = models.BooleanField("Membership applications open", default=True)
     membership_intro = CKEditor5Field(blank=True, config_name="default")
     newsletter_enabled = models.BooleanField("Show newsletter sign-up", default=True)
+    assistant_enabled = models.BooleanField(
+        "Show the ZCBS Virtual Assistant robot", default=False,
+        help_text="Shows the animated robot in the corner of public pages. Clicking it opens the chatbot. Needs the chatbot ID below.")
+    assistant_chatbot_id = models.CharField(
+        "Zapier chatbot ID", max_length=60, blank=True,
+        validators=[RegexValidator(r"^[A-Za-z0-9_-]+$", "Use only letters, numbers, dashes and underscores.")],
+        help_text="In Zapier open Share > Embed > Inline > Script and copy the value after chatbot-id=. "
+                  "In Zapier also add this website's address under Allowed domains.")
     show_pending_publicly = models.BooleanField(
         "Show 'pending approval' text to the public", default=False,
         help_text="Keep OFF. Drafted vision/mission text stays hidden from visitors until you approve it.")

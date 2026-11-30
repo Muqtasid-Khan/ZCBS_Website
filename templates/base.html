@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
 <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
+{% if site.assistant_enabled and site.assistant_chatbot_id %}<link rel="stylesheet" href="{% static 'css/assistant.css' %}">{% endif %}
 <style>:root{--navy:{{ site.primary_color }};--gold:{{ site.accent_color }}}</style>
 {% block head %}{% endblock %}
 {% if site.analytics_id %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics_id }}"></script>
@@ -87,6 +88,7 @@
 (function(){var p=location.pathname.replace(/\/$/,'')||'/';document.querySelectorAll('.site-nav .nav-link').forEach(function(a){var h=(a.getAttribute('data-path')||'').split('?')[0].replace(/\/$/,'')||'/';if(h==='/'?p==='/':p===h||p.indexOf(h+'/')===0){a.classList.add('active');a.setAttribute('aria-current','page')}})})();
 </script>
 <script src="{% static 'js/main.js' %}"></script>
+{% block assistant %}{% if site.assistant_enabled and site.assistant_chatbot_id %}{% include "partials/assistant.html" %}<script src="{% static 'js/assistant.js' %}" defer></script>{% endif %}{% endblock %}
 {% block scripts %}{% endblock %}
 </body>
 </html>

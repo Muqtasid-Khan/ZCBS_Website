@@ -61,3 +61,13 @@ creating their account and deactivating yours.
 ## Backups
 Run `python manage.py backup_site` (local) for a ZIP of data + media. On Render, enable the PostgreSQL backups described in DEPLOYMENT.md,
 and keep Cloudinary as the home of your images.
+
+## Virtual Assistant robot
+
+The ZCBS Virtual Assistant is the animated robot in the bottom-right corner of public pages. Clicking it launches it like a rocket, it comes back across the screen like a shooting star, bursts into gold sparks, and the chat opens.
+
+1. In Zapier open your chatbot, then **Share > Embed > Inline > Script**, and copy the value after `chatbot-id=`.
+2. In Zapier, under **Allowed domains**, add this website's address (and `localhost` if you test locally).
+3. In the dashboard open **Website settings > Virtual Assistant (robot chatbot)**, paste the ID, tick **Show the ZCBS Virtual Assistant robot** and save.
+
+It stays hidden until both the tickbox and the ID are set. Untick the box to hide it again. The robot never appears on the staff check-in screen, and visitors with "reduce motion" turned on get a simple fade instead of the flight.
